@@ -2,7 +2,7 @@ import client from '../utils/apollo-client';
 import { gql } from '@apollo/client/core';
 
 export const getProjects = async () => {
-  return await client.query({
+  return await client.query<any>({
     query: gql`
       query {
         projectCollection(limit: 10, order: sys_publishedAt_DESC) {
@@ -26,7 +26,7 @@ export const getProjects = async () => {
 };
 
 export const getProject = async (slug) => {
-  return await client.query({
+  return await client.query<any>({
     query: gql`
       query {
         projectCollection(where: { slug: "${slug}" }, limit: 1) {
